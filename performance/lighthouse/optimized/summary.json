@@ -1,0 +1,331 @@
+{
+  "author": "Orlando Ezequiel Salazar Cruz",
+  "phase": "optimized",
+  "generatedAtUtc": "2026-12-10T06:47:25.843Z",
+  "summary": [
+    {
+      "route": "/",
+      "profile": "mobile",
+      "repetitions": 3,
+      "medians": {
+        "performance": 80,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "fcpMs": 662,
+        "lcpMs": 4435,
+        "siMs": 1702,
+        "tbtMs": 229,
+        "cls": 0.0001
+      },
+      "runs": [
+        {
+          "rep": 1,
+          "performance": 81,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 662,
+          "lcpMs": 4406,
+          "siMs": 1556,
+          "tbtMs": 214,
+          "cls": 0.0001
+        },
+        {
+          "rep": 2,
+          "performance": 80,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 626,
+          "lcpMs": 4435,
+          "siMs": 1702,
+          "tbtMs": 229,
+          "cls": 0.0001
+        },
+        {
+          "rep": 3,
+          "performance": 77,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 677,
+          "lcpMs": 4502,
+          "siMs": 1980,
+          "tbtMs": 314,
+          "cls": 0.0001
+        }
+      ]
+    },
+    {
+      "route": "/",
+      "profile": "desktop",
+      "repetitions": 3,
+      "medians": {
+        "performance": 45,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "fcpMs": 620,
+        "lcpMs": 4468,
+        "siMs": 1728,
+        "tbtMs": 5884,
+        "cls": 0
+      },
+      "runs": [
+        {
+          "rep": 1,
+          "performance": 44,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 623,
+          "lcpMs": 4598,
+          "siMs": 1974,
+          "tbtMs": 5998,
+          "cls": 0
+        },
+        {
+          "rep": 2,
+          "performance": 45,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 620,
+          "lcpMs": 4468,
+          "siMs": 1728,
+          "tbtMs": 5223,
+          "cls": 0
+        },
+        {
+          "rep": 3,
+          "performance": 46,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 616,
+          "lcpMs": 4448,
+          "siMs": 1666,
+          "tbtMs": 5884,
+          "cls": 0
+        }
+      ]
+    },
+    {
+      "route": "/lab",
+      "profile": "mobile",
+      "repetitions": 3,
+      "medians": {
+        "performance": 50,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "fcpMs": 667,
+        "lcpMs": 8182,
+        "siMs": 1782,
+        "tbtMs": 1460,
+        "cls": 0.0001
+      },
+      "runs": [
+        {
+          "rep": 1,
+          "performance": 50,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 667,
+          "lcpMs": 8182,
+          "siMs": 1395,
+          "tbtMs": 1460,
+          "cls": 0.0001
+        },
+        {
+          "rep": 2,
+          "performance": 50,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 671,
+          "lcpMs": 8153,
+          "siMs": 1782,
+          "tbtMs": 1412,
+          "cls": 0.0001
+        },
+        {
+          "rep": 3,
+          "performance": 47,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 607,
+          "lcpMs": 8374,
+          "siMs": 1986,
+          "tbtMs": 2158,
+          "cls": 0.0001
+        }
+      ]
+    },
+    {
+      "route": "/lab",
+      "profile": "desktop",
+      "repetitions": 3,
+      "medians": {
+        "performance": 42,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "fcpMs": 621,
+        "lcpMs": 7977,
+        "siMs": 1878,
+        "tbtMs": 1874,
+        "cls": 0.0113
+      },
+      "runs": [
+        {
+          "rep": 1,
+          "performance": 45,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 627,
+          "lcpMs": 8276,
+          "siMs": 1158,
+          "tbtMs": 2209,
+          "cls": 0.0113
+        },
+        {
+          "rep": 2,
+          "performance": 41,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 619,
+          "lcpMs": 7977,
+          "siMs": 2093,
+          "tbtMs": 1775,
+          "cls": 0.0113
+        },
+        {
+          "rep": 3,
+          "performance": 42,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 621,
+          "lcpMs": 7902,
+          "siMs": 1878,
+          "tbtMs": 1874,
+          "cls": 0.0113
+        }
+      ]
+    },
+    {
+      "route": "/docs",
+      "profile": "mobile",
+      "repetitions": 3,
+      "medians": {
+        "performance": 50,
+        "accessibility": 96,
+        "bestPractices": 100,
+        "seo": 100,
+        "fcpMs": 682,
+        "lcpMs": 7780,
+        "siMs": 1694,
+        "tbtMs": 1574,
+        "cls": 0.0001
+      },
+      "runs": [
+        {
+          "rep": 1,
+          "performance": 50,
+          "accessibility": 96,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 681,
+          "lcpMs": 7807,
+          "siMs": 1014,
+          "tbtMs": 1502,
+          "cls": 0.0001
+        },
+        {
+          "rep": 2,
+          "performance": 50,
+          "accessibility": 96,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 684,
+          "lcpMs": 7780,
+          "siMs": 1707,
+          "tbtMs": 1574,
+          "cls": 0.0001
+        },
+        {
+          "rep": 3,
+          "performance": 50,
+          "accessibility": 96,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 682,
+          "lcpMs": 7323,
+          "siMs": 1694,
+          "tbtMs": 1587,
+          "cls": 0.0001
+        }
+      ]
+    },
+    {
+      "route": "/docs",
+      "profile": "desktop",
+      "repetitions": 3,
+      "medians": {
+        "performance": 44,
+        "accessibility": 96,
+        "bestPractices": 100,
+        "seo": 100,
+        "fcpMs": 620,
+        "lcpMs": 7799,
+        "siMs": 1393,
+        "tbtMs": 1564,
+        "cls": 0.0001
+      },
+      "runs": [
+        {
+          "rep": 1,
+          "performance": 45,
+          "accessibility": 96,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 619,
+          "lcpMs": 7745,
+          "siMs": 1316,
+          "tbtMs": 1100,
+          "cls": 0.0001
+        },
+        {
+          "rep": 2,
+          "performance": 44,
+          "accessibility": 96,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 620,
+          "lcpMs": 7799,
+          "siMs": 1524,
+          "tbtMs": 1588,
+          "cls": 0.0001
+        },
+        {
+          "rep": 3,
+          "performance": 44,
+          "accessibility": 96,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 623,
+          "lcpMs": 7833,
+          "siMs": 1393,
+          "tbtMs": 1564,
+          "cls": 0.0001
+        }
+      ]
+    }
+  ]
+}
