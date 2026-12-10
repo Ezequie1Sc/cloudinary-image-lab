@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 290" role="img" aria-labelledby="title desc">
+  <title id="title">Automated Regression Suite Evolution</title>
+  <desc id="desc">Growth of deterministic automated test coverage from 90 tests in V1.1 to 121 tests in V1.4.2.</desc>
+  <style>
+    .bg { fill: #0a0a0a; }
+    .card { fill: #111111; stroke: #262626; stroke-width: 1; }
+    .title { fill: #fafafa; font: 600 16px system-ui, -apple-system, sans-serif; }
+    .sub { fill: #91919b; font: 400 11px ui-monospace, monospace; }
+    .label { fill: #d4d4d8; font: 500 12px system-ui, -apple-system, sans-serif; }
+    .val { fill: #fafafa; font: 600 11px ui-monospace, monospace; }
+    .grid { stroke: #262626; stroke-width: 1; stroke-dasharray: 3 3; }
+  </style>
+  <rect class="bg" width="700" height="290" rx="12" />
+  <text x="28" y="34" class="title">Automated Regression Suite Evolution (V1.1 → V1.4.2)</text>
+  <text x="28" y="52" class="sub">Deterministic unit tests (Vitest) + cross-browser E2E/CDP/axe-core (Playwright Chrome &amp; Edge)</text>
+  <rect x="28" y="64" width="10" height="10" fill="#a1a1aa" rx="2"/><text x="44" y="73" class="sub">Unit Tests (Vitest)</text>
+  <rect x="180" y="64" width="10" height="10" fill="#22c55e" rx="2"/><text x="196" y="73" class="sub">Playwright E2E (Chrome + Edge)</text>
+  <text x="28" y="117" class="label">V1.1 Baseline</text>
+  <rect x="180" y="102" width="315" height="20" fill="#a1a1aa" rx="2"/>
+  
+  <text x="503" y="116" class="val">90 (90u + 0e2e)</text>
+  <text x="28" y="161" class="label">V1.2.1 Hardening</text>
+  <rect x="180" y="146" width="346.5" height="20" fill="#a1a1aa" rx="2"/>
+  <rect x="526.5" y="146" width="42" height="20" fill="#22c55e" rx="2"/>
+  <text x="576.5" y="160" class="val">111 (99u + 12e2e)</text>
+  <text x="28" y="205" class="label">V1.3.1 Benchmarks</text>
+  <rect x="180" y="190" width="346.5" height="20" fill="#a1a1aa" rx="2"/>
+  <rect x="526.5" y="190" width="63" height="20" fill="#22c55e" rx="2"/>
+  <text x="597.5" y="204" class="val">117 (99u + 18e2e)</text>
+  <text x="28" y="249" class="label">V1.4.2 Perf & QA</text>
+  <rect x="180" y="234" width="346.5" height="20" fill="#a1a1aa" rx="2"/>
+  <rect x="526.5" y="234" width="77" height="20" fill="#22c55e" rx="2"/>
+  <text x="611.5" y="248" class="val">121 (99u + 22e2e)</text>
+</svg>

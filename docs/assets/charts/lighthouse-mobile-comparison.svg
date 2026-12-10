@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" role="img" aria-labelledby="title desc">
+  <title id="title">Lighthouse Mobile Performance and CLS Before vs After</title>
+  <desc id="desc">Comparison of Lighthouse mobile performance scores and CLS medians between V1.4 baseline and V1.4.1 optimized.</desc>
+  <style>
+    .bg { fill: #0a0a0a; }
+    .card { fill: #111111; stroke: #262626; stroke-width: 1; }
+    .title { fill: #fafafa; font: 600 16px system-ui, -apple-system, sans-serif; }
+    .sub { fill: #91919b; font: 400 11px ui-monospace, monospace; }
+    .label { fill: #d4d4d8; font: 500 12px system-ui, -apple-system, sans-serif; }
+    .val { fill: #fafafa; font: 600 11px ui-monospace, monospace; }
+    .grid { stroke: #262626; stroke-width: 1; stroke-dasharray: 3 3; }
+  </style>
+  <rect class="bg" width="700" height="300" rx="12" />
+  <text x="28" y="34" class="title">Lighthouse Mobile Performance &amp; CLS — V1.4 Baseline vs. V1.4.1 Optimized</text>
+  <text x="28" y="52" class="sub">Medians of 3 sequential runs per route on local production build (Chrome 159)</text>
+  <rect x="28" y="64" width="10" height="10" fill="#71717a" rx="2"/><text x="44" y="73" class="sub">V1.4 Baseline</text>
+  <rect x="150" y="64" width="10" height="10" fill="#22c55e" rx="2"/><text x="166" y="73" class="sub">V1.4.1 Optimized</text>
+  <text x="28" y="124" class="label">/ (mobile)</text>
+  <rect x="160" y="104" width="260" height="15" fill="#71717a" rx="3"/>
+  <text x="428" y="116" class="val">Perf 65 | CLS 0.9452</text>
+  <rect x="160" y="124" width="320" height="15" fill="#22c55e" rx="3"/>
+  <text x="488" y="136" class="val">Perf 80 | CLS 0.0001</text>
+  <text x="28" y="186" class="label">/lab (mobile)</text>
+  <rect x="160" y="166" width="92" height="15" fill="#71717a" rx="3"/>
+  <text x="260" y="178" class="val">Perf 23 | CLS 0.9452</text>
+  <rect x="160" y="186" width="200" height="15" fill="#22c55e" rx="3"/>
+  <text x="368" y="198" class="val">Perf 50 | CLS 0.0001</text>
+  <text x="28" y="248" class="label">/docs (mobile)</text>
+  <rect x="160" y="228" width="104" height="15" fill="#71717a" rx="3"/>
+  <text x="272" y="240" class="val">Perf 26 | CLS 0.9308</text>
+  <rect x="160" y="248" width="200" height="15" fill="#22c55e" rx="3"/>
+  <text x="368" y="260" class="val">Perf 50 | CLS 0.0001</text>
+</svg>
