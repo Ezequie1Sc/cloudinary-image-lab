@@ -58,6 +58,8 @@ export class DarkVeilComponent {
   private motionPreference: MediaQueryList | null = null;
 
   private animationFrame: number | null = null;
+  private idleCallbackId: number | null = null;
+  private fallbackTimerId: number | null = null;
 
   private readonly pointer = new Vec2(0.5, 0.5);
   private readonly targetPointer = new Vec2(0.5, 0.5);
@@ -80,6 +82,14 @@ export class DarkVeilComponent {
     });
 
     this.destroyRef.onDestroy(() => {
+      if (this.idleCallbackId !== null && typeof window.cancelIdleCallback === 'function') {
+        window.cancelIdleCallback(this.idleCallbackId);
+        this.idleCallbackId = null;
+      }
+      if (this.fallbackTimerId !== null) {
+        window.clearTimeout(this.fallbackTimerId);
+        this.fallbackTimerId = null;
+      }
       this.dispose();
     });
   }
@@ -103,7 +113,19 @@ export class DarkVeilComponent {
     this.registerObservers();
 
     if (!this.motionPreference.matches) {
-      this.createScene();
+      const startScene = (): void => {
+        this.idleCallbackId = null;
+        this.fallbackTimerId = null;
+        if (!this.destroyed && !this.motionPreference?.matches) {
+          this.createScene();
+        }
+      };
+
+      if (typeof window.requestIdleCallback === 'function') {
+        this.idleCallbackId = window.requestIdleCallback(startScene, { timeout: 600 });
+      } else {
+        this.fallbackTimerId = window.setTimeout(startScene, 120);
+      }
     }
   }
 

@@ -1,0 +1,187 @@
+{
+  "author": "Orlando Ezequiel Salazar Cruz",
+  "phase": "stabilized",
+  "generatedAtUtc": "2026-12-10T06:56:07.689Z",
+  "summary": [
+    {
+      "route": "/",
+      "profile": "mobile",
+      "repetitions": 1,
+      "medians": {
+        "performance": 83,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "fcpMs": 656,
+        "lcpMs": 4501,
+        "siMs": 1796,
+        "tbtMs": 129,
+        "cls": 0.0001
+      },
+      "runs": [
+        {
+          "rep": 1,
+          "performance": 83,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 656,
+          "lcpMs": 4501,
+          "siMs": 1796,
+          "tbtMs": 129,
+          "cls": 0.0001
+        }
+      ]
+    },
+    {
+      "route": "/",
+      "profile": "desktop",
+      "repetitions": 1,
+      "medians": {
+        "performance": 45,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "fcpMs": 625,
+        "lcpMs": 4432,
+        "siMs": 1721,
+        "tbtMs": 5889,
+        "cls": 0
+      },
+      "runs": [
+        {
+          "rep": 1,
+          "performance": 45,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 625,
+          "lcpMs": 4432,
+          "siMs": 1721,
+          "tbtMs": 5889,
+          "cls": 0
+        }
+      ]
+    },
+    {
+      "route": "/lab",
+      "profile": "mobile",
+      "repetitions": 1,
+      "medians": {
+        "performance": 50,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "fcpMs": 607,
+        "lcpMs": 7748,
+        "siMs": 1949,
+        "tbtMs": 1451,
+        "cls": 0.0001
+      },
+      "runs": [
+        {
+          "rep": 1,
+          "performance": 50,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 607,
+          "lcpMs": 7748,
+          "siMs": 1949,
+          "tbtMs": 1451,
+          "cls": 0.0001
+        }
+      ]
+    },
+    {
+      "route": "/lab",
+      "profile": "desktop",
+      "repetitions": 1,
+      "medians": {
+        "performance": 47,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "fcpMs": 613,
+        "lcpMs": 7890,
+        "siMs": 1025,
+        "tbtMs": 943,
+        "cls": 0.0113
+      },
+      "runs": [
+        {
+          "rep": 1,
+          "performance": 47,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 613,
+          "lcpMs": 7890,
+          "siMs": 1025,
+          "tbtMs": 943,
+          "cls": 0.0113
+        }
+      ]
+    },
+    {
+      "route": "/docs",
+      "profile": "mobile",
+      "repetitions": 1,
+      "medians": {
+        "performance": 56,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "fcpMs": 667,
+        "lcpMs": 7668,
+        "siMs": 872,
+        "tbtMs": 850,
+        "cls": 0.0001
+      },
+      "runs": [
+        {
+          "rep": 1,
+          "performance": 56,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 667,
+          "lcpMs": 7668,
+          "siMs": 872,
+          "tbtMs": 850,
+          "cls": 0.0001
+        }
+      ]
+    },
+    {
+      "route": "/docs",
+      "profile": "desktop",
+      "repetitions": 1,
+      "medians": {
+        "performance": 47,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "fcpMs": 618,
+        "lcpMs": 8952,
+        "siMs": 618,
+        "tbtMs": 931,
+        "cls": 0.0001
+      },
+      "runs": [
+        {
+          "rep": 1,
+          "performance": 47,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcpMs": 618,
+          "lcpMs": 8952,
+          "siMs": 618,
+          "tbtMs": 931,
+          "cls": 0.0001
+        }
+      ]
+    }
+  ]
+}

@@ -53,6 +53,7 @@
     "angular-eslint": "^22.8.0",
     "eslint": "^9.39.0",
     "jsdom": "^26.1.0",
+    "lighthouse": "^13.7.0",
     "postcss": "^8.5.0",
     "prettier": "^3.6.2",
     "tailwindcss": "^4.3.5",
