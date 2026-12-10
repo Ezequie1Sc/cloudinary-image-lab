@@ -86,11 +86,14 @@ export class CloudinaryService {
 
   buildResponsiveCandidates(
     publicId: string,
-    config: TransformationConfig
+    config: TransformationConfig,
+    intrinsicWidth?: number | null
   ): readonly ResponsiveCandidate[] {
     this.assertValidPublicId(publicId);
 
-    return RESPONSIVE_CANDIDATE_WIDTHS.map((width) => ({
+    const widths = this.resolveResponsiveWidths(intrinsicWidth);
+
+    return widths.map((width) => ({
       width,
       url: this.buildTransformedUrl(publicId, {
         ...config,
@@ -99,10 +102,35 @@ export class CloudinaryService {
     }));
   }
 
-  buildSrcSet(publicId: string, config: TransformationConfig): string {
-    return this.buildResponsiveCandidates(publicId, config)
+  buildSrcSet(
+    publicId: string,
+    config: TransformationConfig,
+    intrinsicWidth?: number | null
+  ): string {
+    return this.buildResponsiveCandidates(publicId, config, intrinsicWidth)
       .map((candidate) => `${candidate.url} ${candidate.width}w`)
       .join(',\n');
+  }
+
+  private resolveResponsiveWidths(intrinsicWidth?: number | null): readonly number[] {
+    if (
+      intrinsicWidth === null ||
+      intrinsicWidth === undefined ||
+      !Number.isFinite(intrinsicWidth) ||
+      intrinsicWidth <= 0
+    ) {
+      return RESPONSIVE_CANDIDATE_WIDTHS;
+    }
+
+    const naturalWidth = Math.floor(intrinsicWidth);
+    const maxStandardWidth = RESPONSIVE_CANDIDATE_WIDTHS[RESPONSIVE_CANDIDATE_WIDTHS.length - 1];
+    const filtered = RESPONSIVE_CANDIDATE_WIDTHS.filter((width) => width <= naturalWidth);
+
+    if (naturalWidth < maxStandardWidth && !filtered.includes(naturalWidth)) {
+      filtered.push(naturalWidth);
+    }
+
+    return Array.from(new Set(filtered)).sort((a, b) => a - b);
   }
 
   getFormatToken(outputFormat: OutputFormat): string {

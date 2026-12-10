@@ -133,17 +133,29 @@ export class ImageComparatorComponent {
   protected readonly originalSrc = computed(() => {
     const resource = this.result()?.original;
 
-    return resource?.url === this.originalUrl()
-      ? (resource.objectUrl ?? this.originalUrl())
-      : this.originalUrl();
+    if (resource?.url === this.originalUrl() && resource.objectUrl) {
+      return resource.objectUrl;
+    }
+
+    if (this.status() === 'loading' && resource?.objectUrl) {
+      return resource.objectUrl;
+    }
+
+    return resource?.objectUrl ?? this.originalUrl();
   });
 
   protected readonly optimizedSrc = computed(() => {
     const resource = this.result()?.optimized;
 
-    return resource?.url === this.optimizedUrl()
-      ? (resource.objectUrl ?? this.optimizedUrl())
-      : this.optimizedUrl();
+    if (resource?.url === this.optimizedUrl() && resource.objectUrl) {
+      return resource.objectUrl;
+    }
+
+    if (this.status() === 'loading' && resource?.objectUrl) {
+      return resource.objectUrl;
+    }
+
+    return resource?.objectUrl ?? this.optimizedUrl();
   });
 
   protected readonly altText = computed(() => {

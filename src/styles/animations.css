@@ -18,6 +18,66 @@
   }
 }
 
+@keyframes cil-pipeline-beam {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes cil-pipeline-particle-horizontal {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes cil-pipeline-particle-vertical {
+  0% {
+    top: 0;
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes cil-pipeline-detail-enter {
+  from {
+    transform: translateY(5px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes cil-pipeline-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 #ffffff00;
+  }
+  50% {
+    box-shadow: 0 0 0 4px #ffffff15;
+  }
+}
+
 .cil-animate-fade-in {
   animation: cil-fade-in var(--cil-duration-base) var(--cil-ease) both;
 }

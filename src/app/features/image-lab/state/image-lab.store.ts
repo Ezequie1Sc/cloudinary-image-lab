@@ -12,7 +12,7 @@ import {
   type TransformationConfig,
 } from '../models/transformation.model';
 import { CloudinaryService } from '../services/cloudinary.service';
-import { ImageMetricsService } from '../services/image-metrics.service';
+import { ImageMeasurementError, ImageMetricsService } from '../services/image-metrics.service';
 import { clampQuality } from '../utils/optimization.utils';
 
 interface MeasurementRequest {
@@ -59,11 +59,19 @@ export class ImageLabStore {
   );
 
   readonly responsiveCandidates = computed(() =>
-    this.cloudinary.buildResponsiveCandidates(this.selectedImage().publicId, this.config())
+    this.cloudinary.buildResponsiveCandidates(
+      this.selectedImage().publicId,
+      this.config(),
+      this.result()?.original.width ?? null
+    )
   );
 
   readonly responsiveSrcSet = computed(() =>
-    this.cloudinary.buildSrcSet(this.selectedImage().publicId, this.config())
+    this.cloudinary.buildSrcSet(
+      this.selectedImage().publicId,
+      this.config(),
+      this.result()?.original.width ?? null
+    )
   );
 
   readonly cloudName = this.cloudinary.cloudName;
@@ -166,7 +174,9 @@ export class ImageLabStore {
         return;
       }
       this.status.set('error');
-      this.errorKey.set('errors.networkError');
+      this.errorKey.set(
+        error instanceof ImageMeasurementError ? error.i18nKey : 'errors.networkError'
+      );
     }
   }
 }

@@ -313,6 +313,12 @@
     "invalidPublicId": "Invalid Cloudinary image public ID.",
     "networkError": "Network error while loading image metrics. Check your connection and try again.",
     "corsBlocked": "Unable to read byte metrics due to browser CORS restrictions.",
+    "notFound": "The requested image asset could not be found (HTTP 404).",
+    "forbidden": "Access to this image asset was denied (HTTP 403).",
+    "rateLimited": "Too many requests to the image CDN (HTTP 429). Please wait and try again.",
+    "serverError": "The image server encountered an error (HTTP 5xx). Please try again shortly.",
+    "decodeError": "The downloaded image could not be decoded by this browser.",
+    "httpError": "The image request failed with an unexpected HTTP error.",
     "emptyStateTitle": "No images in this category",
     "emptyStateDescription": "Choose another category to explore verified Cloudinary demo assets."
   },

@@ -1,3 +1,19 @@
+export type ImageErrorKind =
+  | 'not-found'
+  | 'forbidden'
+  | 'rate-limited'
+  | 'server-error'
+  | 'network'
+  | 'decode'
+  | 'validation'
+  | 'http';
+
+export interface MeasureOptions {
+  readonly signal?: AbortSignal;
+  readonly acceptHeader?: string;
+  readonly bypassCache?: boolean;
+}
+
 export interface MeasuredImageResource {
   readonly url: string;
   readonly objectUrl: string | null;
@@ -6,6 +22,7 @@ export interface MeasuredImageResource {
   readonly formatLabel: string | null;
   readonly width: number | null;
   readonly height: number | null;
+  readonly acceptHeader?: string;
 }
 
 export interface OptimizationResult {
@@ -15,7 +32,6 @@ export interface OptimizationResult {
   readonly reductionPercentage: number | null;
   readonly isHeavier: boolean;
   readonly includesResizing: boolean;
-  readonly corsLimited: boolean;
 }
 
 export type LabLoadStatus = 'idle' | 'loading' | 'ready' | 'error';

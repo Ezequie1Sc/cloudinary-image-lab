@@ -70,4 +70,60 @@ describe('CloudinaryService', () => {
     const service = createService('demo');
     expect(() => service.buildOriginalUrl('../invalid')).toThrow();
   });
+
+  it('clamps srcset width descriptors for images smaller than 320px', () => {
+    const service = createService('demo');
+    const candidates = service.buildResponsiveCandidates(
+      'tiny-icon',
+      DEFAULT_TRANSFORMATION_CONFIG,
+      240
+    );
+
+    expect(candidates.map((c) => c.width)).toEqual([240]);
+    expect(service.buildSrcSet('tiny-icon', DEFAULT_TRANSFORMATION_CONFIG, 240)).toContain(' 240w');
+  });
+
+  it('clamps srcset width descriptors for 640px images without upscaling', () => {
+    const service = createService('demo');
+    const candidates = service.buildResponsiveCandidates(
+      'docs/camera-640',
+      DEFAULT_TRANSFORMATION_CONFIG,
+      640
+    );
+
+    expect(candidates.map((c) => c.width)).toEqual([320, 640]);
+  });
+
+  it('includes exact intrinsic width for 864px images without exceeding natural width', () => {
+    const service = createService('demo');
+    const candidates = service.buildResponsiveCandidates(
+      'sample',
+      DEFAULT_TRANSFORMATION_CONFIG,
+      864
+    );
+
+    expect(candidates.map((c) => c.width)).toEqual([320, 640, 800, 864]);
+  });
+
+  it('keeps standard responsive breakpoints for images wider than 1920px', () => {
+    const service = createService('demo');
+    const candidates = service.buildResponsiveCandidates(
+      'cld-sample-2',
+      DEFAULT_TRANSFORMATION_CONFIG,
+      2400
+    );
+
+    expect(candidates.map((c) => c.width)).toEqual([320, 640, 800, 1280, 1920]);
+  });
+
+  it('falls back to standard breakpoints when intrinsic width is unknown', () => {
+    const service = createService('demo');
+    const candidates = service.buildResponsiveCandidates(
+      'sample',
+      DEFAULT_TRANSFORMATION_CONFIG,
+      null
+    );
+
+    expect(candidates.map((c) => c.width)).toEqual([320, 640, 800, 1280, 1920]);
+  });
 });
