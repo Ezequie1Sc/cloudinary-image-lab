@@ -1,0 +1,126 @@
+{
+  "original": {
+    "observations": 2,
+    "payloadBytes": {
+      "count": 2,
+      "min": 120253,
+      "max": 592235,
+      "mean": 356244,
+      "median": 356244,
+      "stdDev": 333741.6727979891
+    },
+    "reductionPercentage": {
+      "count": 2,
+      "min": 0,
+      "max": 0,
+      "mean": 0,
+      "median": 0,
+      "stdDev": 0
+    },
+    "weightedReductionPercentage": 0,
+    "requestDurationMs": {
+      "count": 2,
+      "min": 244.2,
+      "max": 1207.8,
+      "mean": 726,
+      "median": 726,
+      "stdDev": 681.3680943513572
+    },
+    "mimeTypesDelivered": [
+      "image/jpeg"
+    ]
+  },
+  "f_auto_q_auto": {
+    "observations": 2,
+    "payloadBytes": {
+      "count": 2,
+      "min": 41448,
+      "max": 125537,
+      "mean": 83492.5,
+      "median": 83492.5,
+      "stdDev": 59459.90212319559
+    },
+    "reductionPercentage": {
+      "count": 2,
+      "min": 65.5326686236518,
+      "max": 78.8028400888161,
+      "mean": 72.16775435623396,
+      "median": 72.16775435623396,
+      "stdDev": 9.383428230525897
+    },
+    "weightedReductionPercentage": 76.56311404542954,
+    "requestDurationMs": {
+      "count": 2,
+      "min": 389.4,
+      "max": 1230.2,
+      "mean": 809.8,
+      "median": 809.8,
+      "stdDev": 594.5353816216492
+    },
+    "mimeTypesDelivered": [
+      "image/avif"
+    ]
+  },
+  "f_webp_q_auto": {
+    "observations": 2,
+    "payloadBytes": {
+      "count": 2,
+      "min": 49366,
+      "max": 194808,
+      "mean": 122087,
+      "median": 122087,
+      "stdDev": 102843.02446933385
+    },
+    "reductionPercentage": {
+      "count": 2,
+      "min": 58.94821750808712,
+      "max": 67.10630070833369,
+      "mean": 63.0272591082104,
+      "median": 63.0272591082104,
+      "stdDev": 5.7686359523784025
+    },
+    "weightedReductionPercentage": 65.7293877230213,
+    "requestDurationMs": {
+      "count": 2,
+      "min": 436.9,
+      "max": 713.7,
+      "mean": 575.3,
+      "median": 575.3,
+      "stdDev": 195.72715703243642
+    },
+    "mimeTypesDelivered": [
+      "image/webp"
+    ]
+  },
+  "f_avif_q_auto": {
+    "observations": 2,
+    "payloadBytes": {
+      "count": 2,
+      "min": 43138,
+      "max": 125537,
+      "mean": 84337.5,
+      "median": 84337.5,
+      "stdDev": 58264.89166299033
+    },
+    "reductionPercentage": {
+      "count": 2,
+      "min": 64.1272982794608,
+      "max": 78.8028400888161,
+      "mean": 71.46506918413846,
+      "median": 71.46506918413846,
+      "stdDev": 10.377175130981824
+    },
+    "weightedReductionPercentage": 76.32591706807693,
+    "requestDurationMs": {
+      "count": 2,
+      "min": 735.1,
+      "max": 1459.9,
+      "mean": 1097.5,
+      "median": 1097.5,
+      "stdDev": 512.5109950040097
+    },
+    "mimeTypesDelivered": [
+      "image/avif"
+    ]
+  }
+}

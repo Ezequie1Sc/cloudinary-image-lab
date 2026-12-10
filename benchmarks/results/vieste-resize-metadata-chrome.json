@@ -1,0 +1,11 @@
+{
+  "runId": "vieste-resize-chrome-41b4c066",
+  "author": "Orlando Ezequiel Salazar Cruz",
+  "commit": "ff470f7",
+  "os": "Windows_NT 10.0.26300 (x64)",
+  "browser": "chrome",
+  "browserVersion": "159.0.8154.58",
+  "repetitions": 5,
+  "totalObservations": 45,
+  "errorCount": 1
+}

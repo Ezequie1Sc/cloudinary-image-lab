@@ -1,0 +1,11 @@
+{
+  "runId": "vieste-resize-edge-1b4f585b",
+  "author": "Orlando Ezequiel Salazar Cruz",
+  "commit": "ff470f7",
+  "os": "Windows_NT 10.0.26300 (x64)",
+  "browser": "edge",
+  "browserVersion": "158.0.4370.61",
+  "repetitions": 5,
+  "totalObservations": 45,
+  "errorCount": 0
+}
