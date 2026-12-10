@@ -61,6 +61,11 @@ export class LanguageService {
     if (description !== 'meta.description') {
       this.metaService.updateTag({ name: 'description', content: description });
     }
+    const canonical = this.document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    const pathname = this.document.location?.pathname || '/';
+    if (canonical) {
+      canonical.href = `https://cloudinary-image-lab.vercel.app${pathname === '/' ? '/' : pathname}`;
+    }
   }
 
   resolveInitialLanguage(): SupportedLanguage {
