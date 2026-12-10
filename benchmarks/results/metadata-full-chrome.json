@@ -1,0 +1,81 @@
+{
+  "runId": "full-chrome-55f6a781",
+  "mode": "full",
+  "repetitions": 5,
+  "author": "Orlando Ezequiel Salazar Cruz",
+  "github": "Ezequie1Sc",
+  "timestampUtc": "2026-12-10T05:47:01.607Z",
+  "commit": "ff470f7",
+  "os": "Windows_NT 10.0.26300 (x64)",
+  "nodeVersion": "v24.16.0",
+  "angularVersion": "22.3.0",
+  "playwrightVersion": "1.65.2",
+  "browser": "chrome",
+  "browserVersion": "159.0.8154.58",
+  "acceptHeaderSent": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
+  "cacheCondition": "app-cache:bypassed; browser-fetch:no-store; cdn:unverified",
+  "totalObservations": 140,
+  "errorCount": 12,
+  "errors": [
+    {
+      "url": "https://res.cloudinary.com/demo/image/upload/vieste_italy",
+      "status": null,
+      "message": "signal timed out"
+    },
+    {
+      "url": "https://res.cloudinary.com/demo/image/upload/q_auto/f_avif/vieste_italy",
+      "status": 400,
+      "message": "HTTP 400"
+    },
+    {
+      "url": "https://res.cloudinary.com/demo/image/upload/vieste_italy",
+      "status": null,
+      "message": "signal timed out"
+    },
+    {
+      "url": "https://res.cloudinary.com/demo/image/upload/q_auto/f_avif/vieste_italy",
+      "status": 400,
+      "message": "HTTP 400"
+    },
+    {
+      "url": "https://res.cloudinary.com/demo/image/upload/vieste_italy",
+      "status": null,
+      "message": "signal timed out"
+    },
+    {
+      "url": "https://res.cloudinary.com/demo/image/upload/q_auto/f_avif/vieste_italy",
+      "status": 400,
+      "message": "HTTP 400"
+    },
+    {
+      "url": "https://res.cloudinary.com/demo/image/upload/vieste_italy",
+      "status": null,
+      "message": "signal timed out"
+    },
+    {
+      "url": "https://res.cloudinary.com/demo/image/upload/q_auto/f_avif/vieste_italy",
+      "status": 400,
+      "message": "HTTP 400"
+    },
+    {
+      "url": "https://res.cloudinary.com/demo/image/upload/vieste_italy",
+      "status": null,
+      "message": "signal timed out"
+    },
+    {
+      "url": "https://res.cloudinary.com/demo/image/upload/q_auto/f_auto/vieste_italy",
+      "status": null,
+      "message": "signal timed out"
+    },
+    {
+      "url": "https://res.cloudinary.com/demo/image/upload/q_auto/f_webp/vieste_italy",
+      "status": null,
+      "message": "signal timed out"
+    },
+    {
+      "url": "https://res.cloudinary.com/demo/image/upload/q_auto/f_avif/vieste_italy",
+      "status": 400,
+      "message": "HTTP 400"
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "author": "Orlando Ezequiel Salazar Cruz",
+  "github": "Ezequie1Sc",
+  "generatedAtUtc": "2026-12-10T06:14:17.757Z",
+  "algorithm": "sha256",
+  "totalFiles": 26,
+  "totalBytes": 960659,
+  "files": [
+    {
+      "file": "metadata-full-chrome.json",
+      "bytes": 2423,
+      "sha256": "0059f2694d5b3e23da2803d2f89cf006bc0bc74c5f30e60bb4edba3ea8a5ddb9"
+    },
+    {
+      "file": "metadata-full-edge.json",
+      "bytes": 2574,
+      "sha256": "b031257078ce9395569d2c0be977b0445827e3762e25ea89dcff392649c80496"
+    },
+    {
+      "file": "metadata-pilot-chrome.json",
+      "bytes": 627,
+      "sha256": "a2a72e5f1aece92e8305396b6532f48485d4bd6037f82caf649ce1fc96ef06f0"
+    },
+    {
+      "file": "metadata-pilot-edge.json",
+      "bytes": 623,
+      "sha256": "7b829130b1aab523d19fa9593691700521671b13219fbf3bdc0c3041ca5e2297"
+    },
+    {
+      "file": "observations-full-chrome.csv",
+      "bytes": 69216,
+      "sha256": "83281b631a35421b72e9bbe3bb35fe90dd2d272ec14afee5a99aa3e69954b694"
+    },
+    {
+      "file": "observations-full-chrome.json",
+      "bytes": 170958,
+      "sha256": "98726eb5fcf390d6da5863c8ddd465ff12d241ac8e0e44d8630a49a35ac99637"
+    },
+    {
+      "file": "observations-full-edge.csv",
+      "bytes": 68504,
+      "sha256": "d35b4ca33329f58147f2c61ff08ee4a30976cd0a297b81c2a0aed1fa52ec8347"
+    },
+    {
+      "file": "observations-full-edge.json",
+      "bytes": 170350,
+      "sha256": "4afd9a58c4496486de9a6935f3e1d187d9690f5f2898108637e9591496340270"
+    },
+    {
+      "file": "observations-pilot-chrome.csv",
+      "bytes": 4268,
+      "sha256": "5ce528eaca96c8fcc6ed7a27787260412117e57cea16c944ad1a4d8e865c59a4"
+    },
+    {
+      "file": "observations-pilot-chrome.json",
+      "bytes": 9644,
+      "sha256": "d60d3e299c8f5c71fda03cf7f47d5ecd929004474e808688b7389b8b5889bc35"
+    },
+    {
+      "file": "observations-pilot-edge.csv",
+      "bytes": 4224,
+      "sha256": "e457b71c5ca50951c49b515a6ed11ede08bee910657c5c113bec66d68de6350a"
+    },
+    {
+      "file": "observations-pilot-edge.json",
+      "bytes": 9604,
+      "sha256": "9c80cb907f5ed37dee9ddab079601d8c658d56aa78a68b042f96a9f2e96112aa"
+    },
+    {
+      "file": "screenshots\\lab-comparison-full-chrome.png",
+      "bytes": 87738,
+      "sha256": "d831e6ab17a56e56233b80be9428c83438bf373c85d679e913145c40041da84c"
+    },
+    {
+      "file": "screenshots\\lab-comparison-pilot-chrome.png",
+      "bytes": 75602,
+      "sha256": "6bbe3722605664494f679e37f4fe20cb7caf6b7d77cc6e5d711e810036558a15"
+    },
+    {
+      "file": "summary-full-chrome.json",
+      "bytes": 2884,
+      "sha256": "c3be251b73ad140e50bf30acc839a53ac229a9a19c5eacb69b8d0d0108241cb0"
+    },
+    {
+      "file": "summary-full-edge.json",
+      "bytes": 2881,
+      "sha256": "72568648357fb5ee03f222d02e4cd123975cc7d026ed0153c36496e4c96e7cc5"
+    },
+    {
+      "file": "summary-pilot-chrome.json",
+      "bytes": 2760,
+      "sha256": "addf3124807c5bb6eb663941c8ee94e122bdbe775c7670983a1e50cd087c7b5b"
+    },
+    {
+      "file": "summary-pilot-edge.json",
+      "bytes": 2786,
+      "sha256": "8e07d800fade85999e9797e800d063c2f3de6e1e196a9ef14c12015ef8fd9cdd"
+    },
+    {
+      "file": "vieste-resize-chrome.csv",
+      "bytes": 24073,
+      "sha256": "480a582eaa3d7a345ec424604fdab848b7c273fe5c122afe1fdc4c6822b92252"
+    },
+    {
+      "file": "vieste-resize-chrome.json",
+      "bytes": 60865,
+      "sha256": "8e1cce39958397570c3af1901b0fa69ef93df13040fbb72f4d63bf9d904cd017"
+    },
+    {
+      "file": "vieste-resize-chrome.jsonl",
+      "bytes": 51683,
+      "sha256": "42799e7557d42e2bd352a0f59095533fd7d3a7d9a4f2d6934a5607d359a4f530"
+    },
+    {
+      "file": "vieste-resize-edge.csv",
+      "bytes": 23876,
+      "sha256": "35b3e75266236cc56ab7d0683bf64dd7285e1f81573b8680638e56d5aea7cc7b"
+    },
+    {
+      "file": "vieste-resize-edge.json",
+      "bytes": 60562,
+      "sha256": "c877e516d386b094a78c24611009c0fefd3e633ca0459bb43d1bac082c859833"
+    },
+    {
+      "file": "vieste-resize-edge.jsonl",
+      "bytes": 51380,
+      "sha256": "5fd5f800d52cff1fa109cae2b4e8f1e19c640d4d80722ce424fdf859656675eb"
+    },
+    {
+      "file": "vieste-resize-metadata-chrome.json",
+      "bytes": 279,
+      "sha256": "03508fd06278b7f716c43105f45cec62e988e6e04d1c9e46ae18a9567254bde3"
+    },
+    {
+      "file": "vieste-resize-metadata-edge.json",
+      "bytes": 275,
+      "sha256": "ce2e8921c79498c59f98d8d276e01bb751756fd179d0545f5e41179aa793fcc6"
+    }
+  ]
+}
