@@ -313,6 +313,12 @@
     "invalidPublicId": "Identificador público de Cloudinary no válido.",
     "networkError": "Error de red al medir la imagen. Verifica tu conexión e inténtalo de nuevo.",
     "corsBlocked": "No fue posible leer las métricas de tamaño por restricciones CORS del navegador.",
+    "notFound": "No se encontró el recurso de imagen solicitado (HTTP 404).",
+    "forbidden": "Se denegó el acceso a este recurso de imagen (HTTP 403).",
+    "rateLimited": "Demasiadas solicitudes al CDN de imágenes (HTTP 429). Espera un momento e inténtalo de nuevo.",
+    "serverError": "El servidor de imágenes devolvió un error (HTTP 5xx). Inténtalo de nuevo en unos instantes.",
+    "decodeError": "La imagen descargada no pudo ser decodificada por este navegador.",
+    "httpError": "La solicitud de imagen falló con un error HTTP inesperado.",
     "emptyStateTitle": "No hay imágenes en esta categoría",
     "emptyStateDescription": "Selecciona otra categoría para explorar imágenes de demostración verificadas de Cloudinary."
   },
