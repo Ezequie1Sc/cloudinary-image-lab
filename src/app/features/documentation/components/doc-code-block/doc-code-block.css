@@ -127,7 +127,7 @@
   flex-shrink: 0;
   width: 3.25rem;
   padding-right: 1rem;
-  color: #666666;
+  color: var(--cil-text-muted, #91919b);
   text-align: right;
   user-select: none;
 }

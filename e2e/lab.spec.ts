@@ -160,8 +160,8 @@ test.describe('Cloudinary Image Lab — Deterministic E2E (V1.2.1)', () => {
 
   test('passes axe-core accessibility scans on /, /lab, and /docs', async ({ page }) => {
     for (const routePath of ['/', '/lab', '/docs']) {
-      await page.goto(routePath);
-      await expect(page.locator('main, cil-image-comparator, h1').first()).toBeVisible();
+      await page.goto(routePath, { waitUntil: 'networkidle' });
+      await expect(page.locator('h1').first()).toHaveText(/\S+/);
 
       const results = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa'])
