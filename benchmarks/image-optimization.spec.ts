@@ -10,6 +10,10 @@ import {
   buildBenchmarkUrl,
 } from './fixtures/assets';
 import {
+  buildObservationId,
+  IncrementalCheckpointStore,
+} from './utils/checkpoint';
+import {
   type BenchmarkObservation,
   calculateBytesSaved,
   calculateExactReductionPercentage,
@@ -50,6 +54,8 @@ test('runs live Cloudinary image optimization benchmark matrix', async ({ page, 
 
   const observations: BenchmarkObservation[] = [];
   const errors: { url: string; status: number | null; message: string }[] = [];
+  const checkpointPath = path.join(RESULTS_DIR, `observations-${MODE}-${browserProject}.jsonl`);
+  const checkpointStore = new IncrementalCheckpointStore(checkpointPath);
 
   for (let rep = 1; rep <= REPETITIONS; rep++) {
     for (const asset of ASSETS_TO_RUN) {
@@ -59,6 +65,21 @@ test('runs live Cloudinary image optimization benchmark matrix', async ({ page, 
       let originalHeight: number | null = null;
 
       for (const tx of BENCHMARK_TRANSFORMATIONS) {
+        const observationId = buildObservationId(browserProject, rep, asset.publicId, tx.id);
+        if (checkpointStore.hasCompletedValid(observationId)) {
+          const existing = checkpointStore
+            .getAll()
+            .find((r) => r.observationId === observationId);
+          if (existing) {
+            if (tx.id === 'original') {
+              originalBytes = existing.optimizedPayloadBytes;
+              originalWidth = existing.optimizedWidth;
+              originalHeight = existing.optimizedHeight;
+            }
+            observations.push(existing);
+            continue;
+          }
+        }
         const targetUrl = buildBenchmarkUrl(asset.publicId, tx);
 
         const measurement = await page.evaluate(
@@ -177,7 +198,7 @@ test('runs live Cloudinary image optimization benchmark matrix', async ({ page, 
             ? 0
             : calculateExactReductionPercentage(originalBytes, measurement.bytes);
 
-        observations.push({
+        const record: BenchmarkObservation = {
           runId,
           timestampUtc: new Date().toISOString(),
           browser: browserProject,
@@ -211,7 +232,9 @@ test('runs live Cloudinary image optimization benchmark matrix', async ({ page, 
           decodedBodySize: measurement.decodedBodySize,
           cacheCondition: 'app-cache:bypassed; browser-fetch:no-store; cdn:unverified',
           error: measurement.error,
-        });
+        };
+        observations.push(record);
+        checkpointStore.append({ ...record, observationId });
 
         await page.waitForTimeout(PACING_DELAY_MS);
       }
