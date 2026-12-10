@@ -1,4 +1,4 @@
-c# Cloudinary Image Lab
+# Cloudinary Image Lab
 
 **Menos peso. Mismo impacto.**
 
@@ -40,13 +40,13 @@ Arquitectura basada en funcionalidades (*Feature-Based Architecture*) con capas 
 ### Requisitos previos
 
 - **Node.js**: `^22.22.3`, `^24.15.0` o `^26.0.0` (requerido por Angular 22)
-- **npm**: `>= 10.0.0`
+- **pnpm**: `>= 10.0.0` (verificado con `pnpm 12.23.0`)
 
 ### Primeros pasos
 
 ```bash
-npm install
-npm start
+pnpm install
+pnpm start
 ```
 
 Abre `http://localhost:4200` en tu navegador. La aplicación funciona de inmediato con recursos públicos verificados del entorno `demo` de Cloudinary.
@@ -58,19 +58,19 @@ La configuración está centralizada en `src/environments/environment.ts` y `src
 ## Pruebas y control de calidad
 
 ```bash
-npm test          # Pruebas unitarias con Vitest (no interactivo)
-npm run lint      # ESLint y accesibilidad de plantillas Angular
-npm run typecheck # Verificación estricta de TypeScript
-npm run build:prod
+pnpm test            # Pruebas unitarias con Vitest (no interactivo)
+pnpm run lint        # ESLint y accesibilidad de plantillas Angular
+pnpm run typecheck   # Verificación estricta de TypeScript
+pnpm run build:prod  # Compilación de producción
 ```
 
 ## Despliegue en Vercel
 
-El archivo `vercel.json` ya está configurado para el directorio de salida de Angular 22 (`dist/cloudinary-image-lab/browser`) con rewrites SPA para Angular Router.
+El archivo `vercel.json` está configurado con `pnpm install --frozen-lockfile`, `pnpm run build:prod`, directorio de salida `dist/cloudinary-image-lab/browser`, rewrites SPA para Angular Router y cabeceras de seguridad HTTP.
 
 1. Sube el repositorio a GitHub.
 2. Importa el proyecto en Vercel.
-3. Verifica el comando `npm run build:prod` y el directorio `dist/cloudinary-image-lab/browser`.
+3. Verifica el comando `pnpm run build:prod` y el directorio `dist/cloudinary-image-lab/browser`.
 4. Ejecuta el despliegue.
 
 ## Consideraciones de seguridad
@@ -78,11 +78,12 @@ El archivo `vercel.json` ya está configurado para el directorio de salida de An
 - Solo el `cloudName` público forma parte del frontend.
 - No existen API Secrets ni credenciales privadas en el repositorio.
 - Los `publicId` se validan contra recorridos de ruta (`..`) y caracteres no permitidos.
+- Se configuran cabeceras de seguridad (`X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`, `Content-Security-Policy`) en `vercel.json`.
 
 ## Limitaciones conocidas
 
-- Las métricas miden `Blob.size` mediante `fetch()` en modo CORS. Si un entorno personalizado restringe CORS, la interfaz muestra explícitamente *No disponible*.
-- Las mediciones en vivo en `docs/optimization-results.md` deben registrarse al ejecutar la aplicación localmente con acceso a Internet.
+- Las métricas miden `Blob.size` (payload decodificado en unidades binarias IEC `B` / `KiB` / `MiB`) mediante `fetch()` en modo CORS con cabecera `Accept` explícita.
+- Las mediciones en vivo en `docs/optimization-results.md` están pendientes de ejecución controlada en la fase de benchmarks (V1.3).
 
 ## Licencia
 
