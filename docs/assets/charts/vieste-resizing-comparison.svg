@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" role="img" aria-labelledby="title desc">
+  <title id="title">vieste_italy Resized Delivery Payload</title>
+  <desc id="desc">Comparison of WebP vs AVIF/f_auto payloads for vieste_italy at 1920px, 1280px, and 800px widths.</desc>
+  <style>
+    .bg { fill: #0a0a0a; }
+    .card { fill: #111111; stroke: #262626; stroke-width: 1; }
+    .title { fill: #fafafa; font: 600 16px system-ui, -apple-system, sans-serif; }
+    .sub { fill: #91919b; font: 400 11px ui-monospace, monospace; }
+    .label { fill: #d4d4d8; font: 500 12px system-ui, -apple-system, sans-serif; }
+    .val { fill: #fafafa; font: 600 11px ui-monospace, monospace; }
+    .grid { stroke: #262626; stroke-width: 1; stroke-dasharray: 3 3; }
+  </style>
+  <rect class="bg" width="700" height="300" rx="12" />
+  <text x="28" y="34" class="title">vieste_italy (7952×5304) — Resized Delivery Payload (KiB)</text>
+  <text x="28" y="52" class="sub">Dataset: vieste-resize-edge.json (45/45 valid; raw AVIF &gt;30MP returned HTTP 400)</text>
+  <rect x="28" y="64" width="10" height="10" fill="#71717a" rx="2"/><text x="44" y="73" class="sub">f_webp,q_auto (image/webp)</text>
+  <rect x="230" y="64" width="10" height="10" fill="#22c55e" rx="2"/><text x="246" y="73" class="sub">f_avif / f_auto (image/avif)</text>
+  <text x="28" y="124" class="label">c_limit,w_1920</text>
+  <rect x="160" y="104" width="428.2" height="16" fill="#71717a" rx="3"/>
+  <text x="596.2" y="116" class="val">450.7 KiB</text>
+  <rect x="160" y="126" width="223.4" height="16" fill="#22c55e" rx="3"/>
+  <text x="391.4" y="138" class="val">235.2 KiB</text>
+  <text x="28" y="186" class="label">c_limit,w_1280</text>
+  <rect x="160" y="166" width="215.1" height="16" fill="#71717a" rx="3"/>
+  <text x="383.1" y="178" class="val">226.4 KiB</text>
+  <rect x="160" y="188" width="116.3" height="16" fill="#22c55e" rx="3"/>
+  <text x="284.3" y="200" class="val">122.4 KiB</text>
+  <text x="28" y="248" class="label">c_limit,w_800</text>
+  <rect x="160" y="228" width="78.6" height="16" fill="#71717a" rx="3"/>
+  <text x="246.6" y="240" class="val">82.7 KiB</text>
+  <rect x="160" y="250" width="52.5" height="16" fill="#22c55e" rx="3"/>
+  <text x="220.5" y="262" class="val">55.3 KiB</text>
+</svg>

@@ -1,31 +1,71 @@
 # Architecture — Cloudinary Image Lab
 
-## 1. Feature-Based Architecture
+**Author & Maintainer:** Orlando Ezequiel Salazar Cruz ([Ezequie1Sc](https://github.com/Ezequie1Sc))
+**Stack:** Angular 22.3.0, TypeScript 6.0.3, Tailwind CSS 4, Signals, RxJS, `@cloudinary/url-gen`, Shiki, Playwright
 
-The codebase is organized by domain responsibility so every feature remains cohesive, testable, and easy to extend:
+## 1. High-Level System Architecture
 
-- **`src/app/core/`**: Application-wide configuration (`CLOUDINARY_CONFIG` token and provider), static verified constants (`DEMO_IMAGE_ASSETS`, `EXTERNAL_LINKS`), `LanguageService`, and `ToastService`.
-- **`src/app/layouts/`**: Persistent shell layout (`MainLayoutComponent`) with skip-to-content link, sticky header, router outlet, footer, and toast container.
-- **`src/app/shared/`**: Reusable, domain-agnostic UI primitives (`button`, `skeleton`, `tooltip`, `toast`, `empty-state`, `header`, `footer`, `language-switcher`), `TranslatePipe`, and clipboard utilities.
-- **`src/app/features/`**:
-  - `home/`: Landing hero, capabilities grid, and educational overview.
-  - `image-lab/`: Self-contained workbench with its own `models/`, `utils/`, `services/`, feature-scoped `state/image-lab.store.ts`, `pages/`, and 10 focused components.
-  - `documentation/`: Bilingual developer reference with sidebar navigation.
+```mermaid
+flowchart LR
+  User["Browser (Chrome / Edge / Firefox)"] --> SPA["Angular 22 SPA (Standalone + Signals)"]
+  SPA --> Store["ImageLabStore (Feature-Scoped)"]
+  Store --> CldSvc["CloudinaryService (@cloudinary/url-gen)"]
+  Store --> MetricsSvc["ImageMetricsService (fetch + Accept + LRU 32 MiB)"]
+  MetricsSvc --> CDN["Cloudinary CDN (res.cloudinary.com/demo)"]
+  CDN --> MetricsSvc
+  MetricsSvc --> Comparator["ImageComparatorComponent (blob: ObjectURL)"]
+```
 
-## 2. State Management (Signals + Targeted RxJS)
+## 2. Feature-Based Angular Architecture
 
-- **Angular Signals (`signal`, `computed`)** hold synchronous UI state (`selectedImage`, `config`, `status`, `result`, `originalUrl`, `optimizedUrl`, `responsiveSrcSet`).
-- **Feature-scoped store**: `ImageLabStore` is provided at `ImageLabPageComponent` level, avoiding unnecessary global state pollution and ensuring Object URLs are automatically revoked when leaving the lab.
-- **RxJS (`Subject`, `debounceTime`, `switchMap`)** is used strictly where asynchronous cancellation and debouncing matter (rapidly dragging the manual quality slider or toggling format presets), paired with `AbortController` to abort stale `fetch()` calls.
+```mermaid
+flowchart TD
+  App["src/app/"] --> Core["core/ (CLOUDINARY_CONFIG, DEMO_IMAGE_ASSETS, LanguageService, ToastService)"]
+  App --> Layouts["layouts/ (MainLayoutComponent — min-height: 100dvh)"]
+  App --> Shared["shared/ (button, header, footer, skeleton, toast, tooltip, TranslatePipe)"]
+  App --> Features["features/"]
+  Features --> Home["home/ (Hero, DarkVeil OGL, Capabilities, Educational)"]
+  Features --> Lab["image-lab/ (ImageLabStore, CloudinaryService, ImageMetricsService, 10 components)"]
+  Features --> Docs["documentation/ (DeliveryPipeline, DocCodeBlock, DocSidebar)"]
+```
 
-## 3. Internationalization Strategy
+## 3. Reactive State, Request Lifecycle & ObjectURL Ownership
 
-Rather than introducing a third-party i18n library with potential Angular 22 / TypeScript 6 peer-dependency lag, `LanguageService` implements a lightweight, Signal-native dynamic loader backed by `public/i18n/en.json` and `public/i18n/es.json`:
-- Zero extra bundle dependencies.
-- Instant switching without reload.
-- Automatic `document.documentElement.lang`, `<title>`, and `<meta name="description">` synchronization.
-- Automated Vitest key-parity verification (`language.service.spec.ts`).
+```mermaid
+sequenceDiagram
+  participant UI as TransformationControls
+  participant Store as ImageLabStore
+  participant Metrics as ImageMetricsService
+  participant CDN as Cloudinary CDN
+  participant Comp as ImageComparator
 
-## 4. Representation Consistency in Metrics & Comparator
+  UI->>Store: setFormat / setQualityMode / setMaxWidth
+  Store->>Store: debounceTime(180ms) + switchMap + AbortController
+  Store->>Metrics: measureComparison(originalUrl, optimizedUrl, signal)
+  Metrics->>Metrics: resolveAcceptHeader() via createImageBitmap()
+  Metrics->>CDN: Promise.allSettled([fetch(orig), fetch(opt)])
+  alt Partial failure or abort
+    Metrics->>Metrics: URL.revokeObjectURL() on any fulfilled sibling
+    Metrics-->>Store: throw ImageMeasurementError (404/403/429/5xx/network)
+  else Both fulfilled
+    Metrics->>Metrics: Store in LRU cache (<=40 entries, <=32 MiB)
+    Metrics-->>Store: OptimizationResult (exact bytes + blob: ObjectURLs)
+    Store->>Comp: Update result signal (revoke previous ObjectURLs)
+  end
+```
 
-When a browser requests an `f_auto` URL via `fetch()` vs. `<img src>`, `Accept` headers can occasionally differ. `ImageMetricsService` downloads each resource once via `fetch()`, measures `blob.size` and `Content-Type`, creates an `ObjectURL`, and hands that exact `ObjectURL` to `ImageComparatorComponent`—guaranteeing visual and byte parity while revoking previous Object URLs to prevent memory leaks.
+## 4. Experimental Benchmark & Incremental Checkpoint Workflow
+
+```mermaid
+flowchart LR
+  Runner["Playwright Benchmark (Chrome & Edge)"] --> Check{"observationId in JSONL?"}
+  Check -- "Yes (valid)" --> Skip["Reuse checkpointed observation"]
+  Check -- "No" --> Fetch["fetch(url, cache: 'no-store', Accept)"]
+  Fetch --> Decode["createImageBitmap() + bitmap.close()"]
+  Decode --> Persist["Append to JSONL + export JSON / CSV / SHA-256"]
+```
+
+## 5. Key Engineering Boundaries
+- **Security:** Only the public `cloudName` (`demo`) is configured in `src/environments/`. Strict `isValidCloudinaryPublicId` regex blocks path traversal. Zero `innerHTML` or `DomSanitizer` bypasses. Security headers (`CSP`, `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`) are configured in `vercel.json`.
+- **Internationalization:** Signal-native `LanguageService` dynamically loads `/i18n/{en,es}.json`, persists preference in `localStorage`, updates `<title>`, `<meta name="description">`, and `<link rel="canonical">` per route, and is verified by automated key-parity tests.
+- **Lazy Loading & Styling:** Routes (`/`, `/lab`, `/docs`) and Shiki syntax highlighting WASM/grammars load lazily. All component stylesheets remain within Angular's `8.00 kB` budget.
