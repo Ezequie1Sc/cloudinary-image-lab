@@ -6,6 +6,7 @@
 
 .cil-main {
   flex: 1;
+  min-height: 100dvh;
 }
 
 .cil-skip-link {
