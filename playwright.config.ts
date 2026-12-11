@@ -7,7 +7,7 @@ export default defineConfig({
   workers: 1,
   reporter: 'list',
   use: {
-    baseURL: 'http://127.0.0.1:4200',
+    baseURL: 'http://127.0.0.1:4318',
     trace: 'off',
   },
   projects: [
@@ -27,9 +27,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'pnpm exec ng serve --host 127.0.0.1 --port 4200',
-    url: 'http://127.0.0.1:4200',
-    reuseExistingServer: true,
+    command: 'npm run build:prod && node e2e/serve-production.mjs',
+    url: 'http://127.0.0.1:4318',
+    reuseExistingServer: false,
     timeout: 120_000,
   },
 });
