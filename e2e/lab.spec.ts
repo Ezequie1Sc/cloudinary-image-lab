@@ -186,16 +186,8 @@ test.describe('Cloudinary Image Lab — Deterministic E2E (V1.2.1)', () => {
       (window as unknown as { __cspViolations: string[] }).__cspViolations = [];
     });
 
-    await page.route('http://127.0.0.1:4200/**', async (route) => {
-      const response = await route.fetch();
-      const headers = {
-        ...response.headers(),
-        'content-security-policy': VERCEL_CSP,
-      };
-      await route.fulfill({ response, headers });
-    });
-
-    await page.goto('/lab');
+    const response = await page.goto('/lab');
+    expect(response?.headers()['content-security-policy']).toBe(VERCEL_CSP);
     await expect(page.locator('cil-optimization-metrics')).toContainText('KiB');
     await expect(page.locator('cil-code-playground')).toBeVisible();
 
